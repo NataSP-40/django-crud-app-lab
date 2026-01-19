@@ -1,0 +1,19 @@
+{% extends 'base.html' %} {% load static %} {% block head %}
+<link rel="stylesheet" href="{% static 'css/form.css' %}" />
+{% endblock %} {% block content %}
+<section class="form-section">
+  <div class="form-container">
+    <h1 class="form-title">Sign Up for SpesHub</h1>
+  </div>
+  {% if error_message %}
+  <p class='red-text'>{{ error_message }}</p>
+  {% endif %}
+  <form action='' method="post" class="form-card" autocomplete="off">
+    {% csrf_token %}
+    <table>
+        {{ form.as_table }}
+    </table>
+    <button type="submit" class="btn submit">Sign Up</button>
+    </form>
+</section>
+{% endblock %}

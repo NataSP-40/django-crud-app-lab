@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="shortcut icon"
+      type="image/png"
+      href="{% static 'images/SpesHub-logo.png' %}"
+    />
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <title>SpesHub</title>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header>
+      <div class="nav-bar">
+        <img
+          class="logo-mark"
+          src="{% static 'images/SpesHub-logo.svg' %}"
+          alt="SpesHub Logo"
+        />
+
+        <nav>
+          <ul>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'all-jobs' %}">All Jobs</a></li>
+            <li><a href="{% url 'myskills-list' %}">My Skills</a></li>
+            <li><a href="{% url 'create-job' %}">Add Job</a></li>
+            <li><a href="{% url 'myskills-create' %}">Add Skill</a></li>
+            <li>
+              <form id="logout-form" action="{% url 'auth:logout' %}" method="post" style="margin: 0; padding: 0; display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">Logout</button>
+              </form>
+            </li>
+            {% else %}
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'signup' %}">Sign Up</a></li>
+            <li><a href="{% url 'login' %}">Log In</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>
+      <p>&copy; 2026 SpesHub. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

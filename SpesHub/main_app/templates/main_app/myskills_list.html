@@ -1,0 +1,50 @@
+{% extends 'base.html' %} {%load static %} {% block head %}
+<link rel="stylesheet" href="{% static 'css/skills/myskills-index.css' %}" />
+{% endblock %} {% block content %}
+<section class="page-header">
+  <h1>My Skills</h1>
+  <p class="subtitle">
+    Showcasing my technical expertise and proficiency levels.
+  </p>
+</section>
+
+<section class="skills-grid">
+  {% for skill in skills %}
+  <a href="{% url 'myskills-detail' skill.id %}" class="skill-card">
+    <div class="skill-card-inner">
+      <!-- Skill name -->
+      <h3>{{ skill.skill_name }}</h3>
+
+      <!-- Proficiency level label -->
+      <div class="proficiency-info">
+        <span class="level-label {{ skill.proficiency_level|lower }}">
+          {{ skill.proficiency_level }}
+        </span>
+      </div>
+
+      <!-- Visual progress bar -->
+      <div class="proficiency-bar">
+        <div class="proficiency-fill {{ skill.proficiency_level|lower }}"></div>
+      </div>
+
+      <!-- Decorative circle -->
+      <div class="decoration-circle"></div>
+    </div>
+  </a>
+  {% empty %}
+  <div class="empty-state">
+    <p>No skills added yet. Start building your portfolio!</p>
+    <a href="{% url 'myskills-create' %}" class="btn submit"
+      >Add Your First Skill</a
+    >
+  </div>
+  {% endfor %}
+</section>
+
+<!-- Add skill button -->
+<div class="add-skill-container">
+  <a href="{% url 'myskills-create' %}" class="btn submit add-skill-btn"
+    >+ Add New Skill</a
+  >
+</div>
+{% endblock %}

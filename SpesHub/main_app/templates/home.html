@@ -1,0 +1,25 @@
+{% extends 'base.html' %} {% load static %} {% block head %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}" />
+{% endblock %} {% block content %}
+
+{% if not user.is_authenticated %}
+<p>Welcome to the place where you can gather your job opportunities.</p>
+
+<section class="login-section">
+    <div class="login-info">
+        <h1>Login to SpesHub</h1>
+
+        <div class="login-form-container">
+            <form action="{% url 'home' %}" method="post" class="login-form">
+                {% comment %} <h1>Login</h1> {% endcomment %}
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="hidden" name="next" value="{{ next }}" />
+                <button type="submit" class="btn submit">Login</button>
+            </form>
+        </div>
+    </div>
+</section> 
+
+{% endif %}
+{% endblock %}

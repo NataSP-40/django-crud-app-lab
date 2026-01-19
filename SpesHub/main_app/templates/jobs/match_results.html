@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/jobs/match-results.css' %}" />
+{% endblock %}
+
+{% block content %}
+<div class="match-container">
+    <div class="results-card">
+        <header class="results-header">
+            <h1>Skill Match Results</h1>
+            
+            <p>Analyzing matches for <strong>{{ job.title }}</strong> at <strong>{{ job.company }}</strong></p>
+        </header>
+
+        <div class="match-table-wrapper">
+            <table class="match-table">
+                <thead>
+                    <tr>
+                        <th>Required Skill</th>
+                        <th>Your Proficiency</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for match in matches %}
+                    <tr>
+                        <td><strong>{{ match.skill_name }}</strong></td>
+                        <td><span class="proficiency-label">{{ match.get_proficiency_level_display }}</span></td>
+                        <td>
+                            <span class="status-badge status-match">✅ Match Found</span>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" style="text-align: center; padding: 40px; color: #718096;">
+                            No direct matches found. Try adding more skills to your profile!
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="match-footer">
+            <a href="{% url 'job-detail' job.id %}" class="back-link">← Back to Job</a>
+            <a href="{% url 'myskills-list' %}" class="back-link">Manage My Skills</a>
+        </footer>
+    </div>
+</div>
+{% endblock %}

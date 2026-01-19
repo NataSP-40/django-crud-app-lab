@@ -1,0 +1,34 @@
+{% extends "base.html" %} {% load static %} {% block head %}
+<link rel="stylesheet" href="{% static 'css/form.css' %}" />
+{% endblock %} {% block content %}
+
+<div class="page-header">
+  <!-- Check if a job object exists to determine if we're editing -->
+  {% comment %} {% if job %}
+  <h1>Edit {{ job.title }}</h1>
+  {% else %}
+  <h1>Add New Job Listing</h1>
+  {% endif %} {% endcomment %}
+  <div class="page-header">
+    <!-- Using the generic 'object' variable -->
+    {% if object %}
+    <h1>Edit {{ object.title }}</h1>
+    {% else %}
+    <h1>Add a New Job Listing</h1>
+    {% endif %}
+  </div>
+</div>
+<form action="" method="post" novalidate class="form-container">
+  {% csrf_token %}
+  <table>
+    {{ form.as_table }} {% comment %} form variable represents a Django
+    ModelForm instance that is automatically created by CreateView. This form is
+    linked directly to model and includes all the fields specified in the form’s
+    Meta class or passed explicitly to the view. {{ form.as_table }} renders the
+    form fields within a table layout. (others methods include as_p for
+    paragraph tags and as_ul for unordered lists){% endcomment %}
+  </table>
+
+  <button type="submit" class="btn submit">Add Job</button>
+</form>
+{% endblock %}

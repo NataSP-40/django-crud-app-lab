@@ -1,0 +1,87 @@
+{% extends 'base.html' %} {% load static %} {% block head %}
+<link rel="stylesheet" href="{% static 'css/skills/myskills-detail.css' %}" />
+{% endblock %} {% block content %}
+
+<!-- Main Detail Card -->
+<section class="detail-container">
+  <div class="detail-card {{ myskill.proficiency_level|lower }}">
+    <!-- Decorative Background Elements -->
+    <div class="bg-decoration"></div>
+    <div class="bg-circle-1"></div>
+    <div class="bg-circle-2"></div>
+
+    <!-- Header Section -->
+    <div class="detail-header">
+      <div class="skill-title-section">
+        <h1>{{ myskill.skill_name }}</h1>
+        <span class="level-badge {{ myskill.proficiency_level|lower }}">
+          {{ myskill.proficiency_level }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Proficiency Visualization -->
+    <div class="proficiency-section">
+      <div class="proficiency-label-row">
+        <span class="proficiency-label">Proficiency Level</span>
+        <span
+          class="proficiency-percentage {{ myskill.proficiency_level|lower }}"
+        >
+          {% if myskill.proficiency_level == 'Beginner' %}33% 
+          {% elif myskill.proficiency_level == 'Intermediate' %}66% {% else %} 100% {% endif %}
+        </span>
+      </div>
+
+      <div class="proficiency-bar-container">
+        <div class="proficiency-bar">
+          <div class="proficiency-fill {{ myskill.proficiency_level|lower }}">
+            <div class="proficiency-shine"></div>
+          </div>
+        </div>
+
+        <!-- Milestone markers -->
+        <div class="proficiency-markers">
+          <span class="marker">Beginner</span>
+          <span class="marker">Intermediate</span>
+          <span class="marker">Expert</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Section (Optional - shows skill metadata) -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-label">Skill Level</div>
+        <div class="stat-value">{{ myskill.proficiency_level }}</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-label">Proficiency</div>
+        <div class="stat-value">
+          {% if myskill.proficiency_level == 'Beginner' %}Building {% elif
+          myskill.proficiency_level == 'Intermediate' %}Competent {% else
+          %}Mastered {% endif %}
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-label">Status</div>
+        <div class="stat-value">Active</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-section">
+      <a href='{% url 'myskills-update' myskill.id %}' class="btn warn"
+        >Edit Skill</a
+      >
+      <a href='{% url 'myskills-delete' myskill.id %}' class="btn danger"
+        >Delete Skill</a
+      >
+    </div>
+  </div>
+</section>
+{% endblock %} 

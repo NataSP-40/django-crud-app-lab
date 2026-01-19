@@ -1,0 +1,59 @@
+{% extends 'base.html' %} {% load static %} {% block head %}
+<link rel="stylesheet" href="{% static 'css/jobs/job-index.css' %}" />
+{% endblock %} {% block content %}
+
+<section class="page-header">
+  <h1>Job Opportunities</h1>
+  <p class="subtitle">Find your next career move</p>
+</section>
+
+<section class="card-container">
+  {% for job in jobs %}
+  <article class="card">
+    <a href="{% url 'job-detail' job.id %}">
+      <!-- Company Logo Circle -->
+      <div class="company-logo">
+        <span class="logo-text">{{ job.company|slice:":1"|upper }}</span>
+      </div>
+
+      <div class="card-content">
+        <!-- Job Title -->
+        <h2 class="card-title">{{ job.title }}</h2>
+
+        <!-- Company Name -->
+        <p class="company-name">{{ job.company }}</p>
+
+        <!-- Job Description Preview -->
+        <p class="job-description">{{ job.description|truncatewords:15 }}</p>
+
+        <!-- Posted Date -->
+        <p class="job-date">
+          <span class="date-icon">📅</span>
+          Posted: {{ job.posted_date|date:"M d, Y" }}
+        </p>
+
+        {% if job.apply_link %}
+        <span class="apply-badge">Apply Now →</span>
+        {% endif %}
+      </div>
+
+      <!-- Decorative circle (like skills cards) -->
+      <div class="decoration-circle"></div>
+    </a>
+  </article>
+  {% empty %}
+  <div class="empty-state">
+    <div class="empty-icon">💼</div>
+    <h3>No jobs posted yet</h3>
+    <p>Be the first to post a job opportunity!</p>
+    <a href="{% url 'job_create' %}" class="btn submit">Post a Job</a>
+  </div>
+  {% endfor %}
+</section>
+
+<!-- Add Job Button -->
+<div class="add-job-container">
+  <a href="{% url 'create-job' %}" class="btn submit">+ Post New Job</a>
+</div>
+
+{% endblock %} 

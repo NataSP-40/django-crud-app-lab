@@ -1,0 +1,26 @@
+{% extends 'base.html' %} {% load static %} {% block head %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}" />
+{% endblock %} {% block content %}
+<p>Welcome back to SpesHub</p>
+<p>Your gateway to managing job opportunities and showcasing your skills.</p>
+
+<section class="login-section">
+    <div class="login-info">
+        <h1>Login to SpesHub</h1>
+
+        {% if form.non_field_errors %}
+        <p class='red-text'>Invalid username or password. Please try again.</p>
+        {% endif %}
+
+        <div class="login-form-container">
+            <form action='' method="post" class="login-form" autocomplete="off">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn submit">Login</button>
+            </form>
+        </div>
+
+        <p style="margin-top: 20px; font-weight: 600;">Don't have an account? <a href="{% url 'signup' %}">Sign up here</a></p>
+    </div>
+</section>
+{% endblock %}

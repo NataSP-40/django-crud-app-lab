@@ -1,0 +1,117 @@
+main {
+  display: flex;
+  /* Arange items in row */
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 40px 20px;
+  background: var(--light-bg);
+}
+
+main > section {
+  width: 100%;
+  max-width: 350px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.login-section {
+  background: white;
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--card-box-shadow);
+}
+
+.login-info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  text-align: center;
+  margin: 0 0 15px 0;
+}
+
+p {
+  font-size: var(--font-reg);
+  font-weight: 700;
+  text-align: center;
+  margin: 15px 0;
+  color: var(--secondary);
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.header-logo-container {
+  display: none;
+}
+
+.login-form-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form h1 {
+  display: none;
+}
+
+.login-form label {
+  font-size: var(--font-reg);
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  font-size: var(--font-reg);
+  padding: 10px 12px;
+  border: var(--borders);
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-family: inherit;
+}
+
+.login-form input[type="text"]:focus,
+.login-form input[type="password"]:focus {
+  outline: none;
+  border-color: var(--link-hover-color);
+  box-shadow: 0 0 0 3px rgba(34, 50, 92, 0.1);
+}
+
+.login-form .btn {
+  align-self: center;
+  margin-top: 10px;
+  width: 100%;
+}
+
+@media only screen and (min-width: 768px) {
+  main {
+    justify-content: center;
+  }
+
+  main > section {
+    width: auto;
+    max-width: 350px;
+  }
+
+  /* .logo-container {
+    max-width: 520px;
+  } */
+}

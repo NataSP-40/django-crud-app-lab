@@ -1,0 +1,262 @@
+{% extends 'base.html' %} 
+{% load static %} 
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/jobs/job-detail.css' %}" />
+{% endblock %} 
+
+{% block content %}
+
+<div class="breadcrumb">
+  <a href="{% url 'all-jobs' %}" class="breadcrumb-link">← Back to All Jobs</a>
+</div>
+
+<section class="detail-container">
+  <div class="detail-card">
+    
+    <div class="bg-decoration"></div>
+    <div class="bg-circle-1"></div>
+    <div class="bg-circle-2"></div>
+
+    <div class="detail-header">
+      <div class="company-logo-large">
+        <span class="logo-text">{{ job.company|slice:":1"|upper }}</span>
+      </div>
+      
+      <div class="job-title-section">
+        <h1>{{ job.title }}</h1>
+        <p class="company-name">{{ job.company }}</p>
+      </div>
+    </div>
+
+    <div class="job-info-grid">
+      <div class="info-item">
+        <span class="info-icon">📅</span>
+        <div class="info-content">
+          <span class="info-label">Posted Date</span>
+          <span class="info-value">{{ job.posted_date|date:"F d, Y" }}</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="info-icon">🏢</span>
+        <div class="info-content">
+          <span class="info-label">Company</span>
+          <span class="info-value">{{ job.company }}</span>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="info-icon">💼</span>
+        <div class="info-content">
+          <span class="info-label">Position</span>
+          <span class="info-value">{{ job.title }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="job-description-section">
+      <h3>Job Description</h3>
+      <p class="job-description-text">{{ job.description }}</p>
+    </div>
+
+    {% if job.my_matching_skills.all %}
+    <div class="job-description-section">
+      <h3>My Matching Skills for this Job</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+        {% for skill in job.my_matching_skills.all %}
+        <div style="display: flex; align-items: center; gap: 8px; background: #f0f4ff; padding: 8px 12px; border-radius: 20px; border: 1px solid #667eea;">
+          <span style="font-weight: 600; color: #667eea;">{{ skill.skill_name }}</span>
+          <form action="{% url 'remove-skill' job.id skill.id %}" method="post" style="margin: 0;">
+            {% csrf_token %}
+            <button type="submit" class="remove-skill-btn-inline" title="Remove this skill" style="background: none; border: none; cursor: pointer; font-size: 14px; color: #e53e3e; padding: 0; line-height: 1;">✕</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %} 
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <a href="{% url 'skill-match-list' job.id %}" class="apply-link-btn">
+            <span class="apply-icon">🎯</span>
+            <span>Find My Matching Skills</span>
+        </a>
+    </div>
+
+    <div class="action-section">
+      <a href="{% url 'update-job' job.id %}" class="action-btn edit-btn">
+        <span class="btn-icon">✏️</span>
+        <span>Edit Job</span>
+      </a>
+      <a href="{% url 'delete-job' job.id %}" class="action-btn delete-btn">
+        <span class="btn-icon">🗑️</span>
+        <span>Delete Job</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="requirements-container">
+
+  <div class="requirements-card required-skills-card">
+    <div class="card-header">
+      <h2>Job Requirements</h2>
+      <span class="requirements-count">{{ job.requirements.all.count }}</span>
+    </div>
+
+    {% if job.requirements.all %}
+    <div class="requirements-list compact-list">
+      {% for requirement in job.requirements.all %}
+      <div class="requirement-item compact-item">
+        <div class="requirement-icon">
+          {% if requirement.experience_level == 'Entry' %}🌱
+          {% elif requirement.experience_level == 'Mid' %}🔥
+          {% else %}⭐{% endif %}
+        </div>
+        <div class="requirement-info">
+          <h4 class="requirement-skill">{{ requirement.required_skill_name }}</h4>
+          <span class="requirement-level {{ requirement.experience_level|lower }}">
+            {{ requirement.get_experience_level_display }}
+          </span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-requirements">
+      <span class="empty-icon">📋</span>
+      <p>No requirements listed yet.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="requirements-card">
+    <div class="card-header">
+      <h2>Add Job Requirement</h2>
+      <span class="header-icon">➕</span>
+    </div>
+    
+    <form action="{% url 'add-job-requirement' job.id %}" method="post" class="requirement-form" autocomplete="off">
+      {% csrf_token %}
+      <div class="form-fields">
+        {{ requirements_form.as_p }}
+      </div>
+      <button type="submit" class="apply-link-btn" style="color: #667eea; border: none; cursor: pointer;">
+        <span>Add Requirement</span>
+        <span class="arrow">→</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="requirements-card">
+    <div class="card-header">
+      <h2>Add My Skill to this Job</h2>
+      <span class="header-icon">🔗</span>
+    </div>
+
+    {% if myskills_job_doesnt_have %}
+    <div class="requirements-list">
+      {% for skill in myskills_job_doesnt_have %}
+      <div class="associated-skill-item" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 8px;">
+        <div class="requirement-info">
+          <h4 class="requirement-skill" style="margin: 0; color: #2d3748; font-size: 1.5rem;">{{ skill.skill_name }}</h4>
+          <span class="requirement-level {{ skill.proficiency_level|lower }}">{{ skill.get_proficiency_level_display }}</span>
+        </div>
+
+        <form action="{% url 'associate-skill' job.id skill.id %}" method="post" style="margin: 0;">
+          {% csrf_token %}
+          <button type="submit" class="apply-link-btn" style="padding: 6px 12px; font-size: 13px; border: none; cursor: pointer;">
+            <span>Add Skill</span>
+            <span class="arrow">→</span>
+          </button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-requirements">
+      <span class="empty-icon">✅</span>
+      <p>All your skills are already linked to this job.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="requirements-card">
+    <div class="card-header">
+      <h2>My Skills Linked to this Job</h2>
+      <span class="requirements-count">{{ job.my_matching_skills.count }}</span>
+    </div>
+
+    {% if job.my_matching_skills.all %}
+    <div class="requirements-list">
+      {% for skill in job.my_matching_skills.all %}
+      <div class="associated-skill-item" style="display: flex; align-items: center; justify-content: space-between; padding: 15px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 10px;">
+        
+        <div class="requirement-info">
+          <h4 class="requirement-skill" style="margin: 0; color: #2d3748;">{{ skill.skill_name }}</h4>
+          <span class="requirement-level {{ skill.proficiency_level|lower }}">
+            {{ skill.get_proficiency_level_display }}
+          </span>
+        </div>
+
+        <form action="{% url 'remove-skill' job.id skill.id %}" method="post" class="remove-form">
+          {% csrf_token %}
+          <button type="submit" class="remove-skill-btn" title="Remove this skill from job">
+            ✕
+          </button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-requirements">
+      <span class="empty-icon">🎯</span>
+      <p>No skills linked yet.</p>
+      <p class="empty-hint">Use the Matcher to find and associate skills!</p>
+    </div>
+    {% endif %}
+  </div>
+  {% comment %} <div class="requirements-card">
+    <div class="card-header">
+      <h2>Skills Linked to this Job</h2>
+      <span class="header-icon">🔗</span>
+    </div>
+    <div class="requirements-list">
+      {% for skill in job.my_matching_skills.all %}
+      <div class="associated-skill-item">
+        <div class="requirement-icon">✅</div>
+        
+        <div class="requirement-info">
+          <h4 class="requirement-skill">{{ skill.skill_name }}</h4>
+        </div>
+
+        <form action="{% url 'remove-skill' job.id skill.id %}" method="post" class="remove-form">
+          {% csrf_token %}
+          <button type="submit" class="remove-skill-btn" title="Remove this skill from job">
+            Remove Skill
+          </button>
+        </form>
+      </div>
+      {% empty %}
+      <p class="no-requirements-text" style="text-align: center; padding: 20px;">No skills associated yet.</p>
+      {% endfor %}
+    </div>
+  </div> {% endcomment %}
+
+</section>
+
+{% if job.apply_link %}
+<section class="detail-container">
+    <div class="apply-section">
+      <a href="{{ job.apply_link }}" target="_blank" class="apply-link-btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <span class="apply-icon">🚀</span>
+        <span>Apply for this Position</span>
+        <span class="arrow">→</span>
+      </a>
+      <p class="apply-hint">Target URL: {{ job.apply_link|truncatechars:50 }}</p>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
